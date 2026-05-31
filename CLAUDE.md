@@ -67,11 +67,13 @@ right to a human."
   DECAY moves decay_tau, ACCENT raises level *and* brightness, etc.). A silent voice or a
   dead knob that still "passes" because nothing checked it is exactly the failure this
   workflow exists to prevent.
-- **Use the harness, don't eyeball.** `tools/909-harness` is the machine that closes the
-  loop: the `render` binary dumps a deterministic WAV, the Python `analysis` library turns
-  a WAV into a metrics JSON, and the `dsp-harness` MCP tools (`render`, `measure`,
-  `compare`, `tune`, `run_suite`, `bless`) expose that as structured results you can branch
-  on. Verify through these, and add the new test/golden alongside the code in the same task.
+- **Use the harness, don't eyeball.** The `dsp-harness` (the `harness/` MCP server wrapping
+  the `crates/render` binary and the `analysis/` Python lib — see architecture.md) is the
+  machine that closes the loop: the `render` binary dumps a deterministic WAV, the Python
+  `analysis` library turns a WAV into a metrics JSON, and the `dsp-harness` MCP tools
+  (`render`, `measure`, `compare`, `tune`, `run_suite`, `bless`) expose that as structured
+  results you can branch on. Verify through these, and add the new test/golden alongside the
+  code in the same task.
 - **Know the narrow places the human actually matters — and don't invent others.** The
   human's involvement is limited to: (1) making sure the **TR-8 is connected and powered
   on** so regime-C captures can be acquired — the capture itself is automated by the
