@@ -1,0 +1,66 @@
+set_id,voice,role,hits,tune,attack,decay,tone,snappy,level,accent,notes
+hat_open_center,hat_open,ship_asset,8,12,,max,,,3,off,single source for BOTH hats; OH DECAY=max for longest tail; full tail; TR-8 ACB capture (not 6-bit ROM)
+hat_closed_center,hat_closed,validate,8,12,,,,,3,off,validate re-enveloped CH vs TR-8 CH (separately modeled on TR-8 - expect divergence)
+crash_center,crash,ship_asset,8,12,,12,,,3,off,full natural length at neutral decay; TR-8 ACB capture
+crash_tmin,crash,validate,3,min,,12,,,3,off,resampler tune validation (TR-8 DECAY is independent - decay column pinned)
+crash_tmax,crash,validate,3,max,,12,,,3,off,resampler tune validation (decay pinned)
+ride_center,ride,ship_asset,8,12,,12,,,3,off,full natural length at neutral decay; TR-8 ACB capture
+ride_tmin,ride,validate,3,min,,12,,,3,off,resampler tune validation (decay pinned)
+ride_tmax,ride,validate,3,max,,12,,,3,off,resampler tune validation (decay pinned)
+crash_decay_min,crash,validate,3,12,,min,,,3,off,fit ADDED independent crash DECAY control vs TR-8
+crash_decay_max,crash,validate,3,12,,max,,,3,off,independent crash DECAY ceiling
+ride_decay_min,ride,validate,3,12,,min,,,3,off,fit ADDED independent ride DECAY control vs TR-8
+ride_decay_max,ride,validate,3,12,,max,,,3,off,independent ride DECAY ceiling
+hat_open_accent,hat_open,validate,2,12,,max,,,3,on,pair vs hat_open_center
+crash_accent,crash,validate,2,12,,12,,,3,on,pair vs crash_center
+ride_accent,ride,validate,2,12,,12,,,3,on,pair vs ride_center
+kick_base,kick,fit,6,12,12,12,,,12,off,baseline + punch contour
+kick_tune_min,kick,fit,6,min,12,12,,,12,off,sweep map + base-pitch invariance (909 semantic; probe TR-8 TUNE behaviour)
+kick_tune_9,kick,fit,4,9,12,12,,,12,off,
+kick_tune_3,kick,fit,4,3,12,12,,,12,off,
+kick_tune_max,kick,fit,6,max,12,12,,,12,off,long end of sweep
+kick_decay_min,kick,fit,4,12,12,min,,,12,off,body decay floor
+kick_decay_max,kick,fit,4,12,12,max,,,12,off,body decay ceiling
+kick_attack_min,kick,fit,4,12,min,12,,,12,off,click level range
+kick_attack_max,kick,fit,4,12,max,12,,,12,off,click level range
+kick_accent,kick,fit,4,12,12,12,,,12,on,brighter+punchier (COMP neutralised on TR-8; not modelled)
+snare_base,snare,fit,6,12,,12,12,12,12,off,two-osc baseline; snare DECAY ADDED per TR-8
+snare_tune_min,snare,fit,6,min,,12,12,12,12,off,both oscillators track tune
+snare_tune_max,snare,fit,6,max,,12,12,12,12,off,
+snare_tone_min,snare,fit,4,12,,12,min,12,12,off,drum/snappy balance - TONE NOT addressable on TR-8; regime B / probe only
+snare_tone_max,snare,fit,4,12,,12,max,12,12,off,TONE NOT addressable on TR-8; regime B / probe only
+snare_snappy_min,snare,fit,4,12,,12,12,min,12,off,noise level/decay
+snare_snappy_max,snare,fit,4,12,,12,12,max,12,off,
+snare_decay_min,snare,fit,4,12,,min,12,12,12,off,ADDED snare DECAY (TR-8) floor
+snare_decay_max,snare,fit,4,12,,max,12,12,12,off,ADDED snare DECAY ceiling
+snare_accent,snare,fit,4,12,,12,12,12,12,on,accent-gated HP snappy (COMP not modelled)
+tom_low_base,tom_low,fit,6,12,,12,,,12,off,fundamental + partial ratios + morph
+tom_low_tune_min,tom_low,fit,4,min,,12,,,12,off,
+tom_low_tune_max,tom_low,fit,4,max,,12,,,12,off,
+tom_low_decay_min,tom_low,fit,4,12,,min,,,12,off,
+tom_low_decay_max,tom_low,fit,4,12,,max,,,12,off,
+tom_low_accent,tom_low,fit,4,12,,12,,,12,on,
+tom_mid_base,tom_mid,fit,6,12,,12,,,12,off,fundamental + partial ratios + morph
+tom_mid_tune_min,tom_mid,fit,4,min,,12,,,12,off,
+tom_mid_tune_max,tom_mid,fit,4,max,,12,,,12,off,
+tom_mid_decay_min,tom_mid,fit,4,12,,min,,,12,off,
+tom_mid_decay_max,tom_mid,fit,4,12,,max,,,12,off,
+tom_mid_accent,tom_mid,fit,4,12,,12,,,12,on,
+tom_high_base,tom_high,fit,6,12,,12,,,12,off,fundamental + partial ratios + morph
+tom_high_tune_min,tom_high,fit,4,min,,12,,,12,off,
+tom_high_tune_max,tom_high,fit,4,max,,12,,,12,off,
+tom_high_decay_min,tom_high,fit,4,12,,min,,,12,off,
+tom_high_decay_max,tom_high,fit,4,12,,max,,,12,off,
+tom_high_accent,tom_high,fit,4,12,,12,,,12,on,
+rim_base,rim,fit,8,12,,12,,,12,off,resonator freqs/Qs + tolerance spread; rim TUNE+DECAY ADDED per TR-8
+rim_tune_min,rim,fit,4,min,,12,,,12,off,ADDED rim TUNE (TR-8) low
+rim_tune_max,rim,fit,4,max,,12,,,12,off,ADDED rim TUNE high
+rim_decay_min,rim,fit,4,12,,min,,,12,off,ADDED rim DECAY (TR-8) floor
+rim_decay_max,rim,fit,4,12,,max,,,12,off,ADDED rim DECAY ceiling
+rim_accent,rim,fit,4,12,,12,,,12,on,accent drive
+clap_base,clap,fit,8,12,,12,,,12,off,4-stage burst env + background path; clap TUNE+DECAY ADDED per TR-8
+clap_tune_min,clap,fit,4,min,,12,,,12,off,ADDED clap TUNE (TR-8) low
+clap_tune_max,clap,fit,4,max,,12,,,12,off,ADDED clap TUNE high
+clap_decay_min,clap,fit,4,12,,min,,,12,off,ADDED clap DECAY (TR-8) floor
+clap_decay_max,clap,fit,4,12,,max,,,12,off,ADDED clap DECAY ceiling
+clap_accent,clap,fit,4,12,,12,,,12,on,accent

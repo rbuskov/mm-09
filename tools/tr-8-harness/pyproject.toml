@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tr8-capture"
+version = "0.1.0"
+description = "MCP server that drives a Roland TR-8 over MIDI and records one-hit WAV reference captures (regime-C acquisition for the TR-909 emulation project)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+dependencies = [
+    "mcp>=1.2.0",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+]
+
+# Hardware I/O is only required for REAL captures. The simulation backend
+# (init_session(simulate=true)) runs the full logic with none of these.
+[project.optional-dependencies]
+hardware = [
+    "mido>=1.3",
+    "python-rtmidi>=1.5",
+    "sounddevice>=0.4",
+]
+
+[project.scripts]
+tr8-capture = "tr8_capture.server:main"
+
+[tool.setuptools]
+packages = ["tr8_capture"]
